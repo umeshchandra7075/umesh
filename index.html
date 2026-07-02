@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A Special Surprise For Sushma 💖</title>
+<meta name="description" content="A magical birthday surprise">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animations.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<!-- Cursor glow + trail -->
+<div class="cursor-glow" aria-hidden="true"></div>
+<canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
+
+<!-- ============================================= -->
+<!-- LOGIN SCREEN -->
+<!-- ============================================= -->
+<section id="login-screen" class="screen" aria-label="Login">
+  <div class="sky-bg" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="moon">
+      <div class="moon-glow"></div>
+      <div class="moon-craters"></div>
+    </div>
+    <div class="clouds">
+      <span class="cloud cloud-1"></span>
+      <span class="cloud cloud-2"></span>
+      <span class="cloud cloud-3"></span>
+    </div>
+    <div class="aurora"></div>
+    <div id="login-hearts" class="floating-layer" aria-hidden="true"></div>
+    <div id="login-particles" class="floating-layer" aria-hidden="true"></div>
+  </div>
+
+  <div class="login-wrap">
+    <div class="glass-card login-card">
+      <div class="card-shine"></div>
+      <p class="eyebrow">✨ private &amp; just for you ✨</p>
+      <h1 class="login-title">💖 A Special Surprise Just For You 💖</h1>
+      <p class="login-subtitle">Only one special person can unlock this surprise.</p>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter username" required>
+          <span class="input-underline"></span>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+          <span class="input-underline"></span>
+        </div>
+        <button type="submit" class="unlock-btn">
+          <span class="btn-text">Unlock My Surprise ❤️</span>
+          <span class="btn-glow"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Wrong login popup -->
+  <div id="wrong-popup" class="wrong-popup" role="alertdialog" aria-live="assertive">
+    <div class="wrong-popup-inner glass-card">
+      <div class="wrong-icon">❌</div>
+      <h2>Oops...</h2>
+      <p>I don't think you're my Bujji Thalli.</p>
+      <button id="wrong-retry-btn" class="retry-btn">Try Again ❤️</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- LOADING SCREEN -->
+<!-- ============================================= -->
+<section id="loading-screen" class="screen hidden" aria-label="Loading your surprise">
+  <div class="sky-bg" aria-hidden="true">
+    <div class="stars stars-dense"></div>
+    <div class="aurora aurora-2"></div>
+    <div id="loading-hearts" class="floating-layer" aria-hidden="true"></div>
+    <div id="loading-sparkles" class="floating-layer" aria-hidden="true"></div>
+  </div>
+
+  <div class="loading-wrap">
+    <div class="circular-loader">
+      <svg viewBox="0 0 120 120" class="loader-ring">
+        <circle class="loader-track" cx="60" cy="60" r="52"></circle>
+        <circle id="loader-progress-ring" class="loader-progress" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="loader-heart">💗</div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <span id="progress-percent" class="progress-percent">0%</span>
+    </div>
+
+    <p class="loading-label">Preparing your magical surprise…</p>
+    <h2 id="welcome-message" class="welcome-message hidden">Welcome My Bujji Thalli 💗🥰</h2>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- BIRTHDAY PAGE -->
+<!-- ============================================= -->
+<main id="birthday-page" class="screen hidden" aria-label="Birthday celebration">
+
+  <div class="sky-bg" aria-hidden="true">
+    <div class="stars stars-dense" id="bday-stars"></div>
+    <div class="moon small-moon">
+      <div class="moon-glow"></div>
+      <div class="moon-craters"></div>
+    </div>
+    <div class="clouds">
+      <span class="cloud cloud-1"></span>
+      <span class="cloud cloud-2"></span>
+    </div>
+    <div class="aurora aurora-3"></div>
+    <div id="fireflies" class="floating-layer"></div>
+    <div id="floating-hearts-layer" class="floating-layer"></div>
+    <div id="floating-balloons-layer" class="floating-layer"></div>
+    <div id="falling-flowers-layer" class="floating-layer"></div>
+    <div id="golden-particles-layer" class="floating-layer"></div>
+    <div id="butterflies-layer" class="floating-layer"></div>
+  </div>
+
+  <canvas id="fireworks-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="ribbon-decor ribbon-left" aria-hidden="true"></div>
+    <div class="ribbon-decor ribbon-right" aria-hidden="true"></div>
+
+    <div class="hero-content glass-card">
+      <p class="eyebrow">🎉 today is celebrated 🎉</p>
+      <h1 class="hero-title">🎂 Happy Birthday <span class="name-highlight">Sushma</span> ❤️</h1>
+      <h2 class="hero-subtitle">To My Beautiful Bujji Thalli 🌸</h2>
+      <div class="scroll-cue" aria-hidden="true">
+        <span></span>
+        <p>scroll down</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER / TYPING SECTION -->
+  <section class="letter-section">
+    <div class="glass-card letter-card">
+      <div class="card-shine"></div>
+      <p id="typing-text" class="typing-text" aria-live="polite"></p>
+      <span class="typing-cursor" aria-hidden="true">|</span>
+    </div>
+  </section>
+
+  <!-- CAKE SECTION -->
+  <section class="cake-section">
+    <h2 class="section-title">Make a wish <span>✨</span></h2>
+    <div class="cake-scene">
+      <div class="cake-glow" aria-hidden="true"></div>
+      <div class="cake-3d">
+        <div class="candle">
+          <div class="flame"></div>
+          <div class="wick"></div>
+        </div>
+        <div class="candle candle-2">
+          <div class="flame"></div>
+          <div class="wick"></div>
+        </div>
+        <div class="candle candle-3">
+          <div class="flame"></div>
+          <div class="wick"></div>
+        </div>
+        <div class="cake-tier cake-top">
+          <div class="frosting"></div>
+        </div>
+        <div class="cake-tier cake-middle">
+          <div class="drip"></div>
+        </div>
+        <div class="cake-tier cake-bottom">
+          <div class="cake-board"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFT SECTION -->
+  <section class="gift-section">
+    <div class="gift-scene" id="gift-scene">
+      <div class="gift-glow" id="gift-glow" aria-hidden="true"></div>
+      <div class="gift-box" id="gift-box">
+        <div class="gift-lid" id="gift-lid"></div>
+        <div class="gift-body">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+        </div>
+        <div class="gift-bow"></div>
+        <div class="gift-hearts" id="gift-hearts"></div>
+      </div>
+      <p id="gift-message" class="gift-message hidden glass-card">
+        "No gift in this world is more precious than your smile."
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL CELEBRATION -->
+  <section class="final-section">
+    <div class="glass-card final-card">
+      <div class="card-shine"></div>
+      <h2 class="final-title">🎂 Happy Birthday</h2>
+      <h3 class="final-name">Sushma ❤️</h3>
+      <ul class="final-wishes">
+        <li>Stay Happy 😊</li>
+        <li>Stay Healthy 🌸</li>
+        <li>Stay Blessed ❤️</li>
+        <li>Keep Smiling ✨</li>
+      </ul>
+      <p class="final-signoff">With all my love, today and always.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Music control -->
+<div id="music-control" class="music-control hidden" role="button" tabindex="0" aria-label="Toggle background music">
+  <div class="music-icon">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+<audio id="bg-music" loop preload="auto">
+  <source src="assets/music/romantic-instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Scripts -->
+<script src="cursor.js"></script>
+<script src="particles.js"></script>
+<script src="confetti.js"></script>
+<script src="fireworks.js"></script>
+<script src="music.js"></script>
+<script src="typing.js"></script>
+<script src="gift.js"></script>
+<script src="login.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

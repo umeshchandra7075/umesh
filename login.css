@@ -1,0 +1,278 @@
+/* =========================================================
+   LOGIN WRAP
+========================================================= */
+.login-wrap{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1.5rem;
+}
+
+.login-card{
+  width:100%;
+  max-width:440px;
+  padding:3rem 2.5rem;
+  text-align:center;
+}
+
+.login-title{
+  font-size:clamp(1.5rem, 4.5vw, 1.9rem);
+  line-height:1.3;
+  background:linear-gradient(100deg, var(--gold-soft), var(--rose));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:.75rem;
+}
+
+.login-subtitle{
+  font-size:.95rem;
+  color:#d8d3f0;
+  opacity:.85;
+  margin-bottom:2.25rem;
+}
+
+.login-form{
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+}
+
+.input-group{
+  position:relative;
+  text-align:left;
+}
+
+.input-group label{
+  display:block;
+  font-size:.75rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+  margin-bottom:.5rem;
+  opacity:.85;
+}
+
+.input-group input{
+  width:100%;
+  padding:.85rem 1rem;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);
+  color:#fff;
+  font-family:var(--font-body);
+  font-size:1rem;
+  outline:none;
+  transition:border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.input-group input::placeholder{ color:rgba(255,255,255,.35); }
+
+.input-group input:focus{
+  border-color:var(--gold);
+  background:rgba(255,255,255,.1);
+  box-shadow:0 0 0 4px rgba(244,200,105,.15);
+}
+
+.input-underline{
+  position:absolute;
+  left:0; bottom:0;
+  height:2px; width:0;
+  background:linear-gradient(90deg, var(--gold), var(--rose));
+  transition:width .35s var(--ease-luxury);
+}
+.input-group input:focus ~ .input-underline{ width:100%; }
+
+.unlock-btn{
+  position:relative;
+  margin-top:.5rem;
+  padding:1rem 1.5rem;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(120deg, var(--gold-deep), var(--gold), var(--rose));
+  background-size:200% auto;
+  color:#241304;
+  font-weight:600;
+  font-size:1rem;
+  letter-spacing:.02em;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(244,200,105,.35);
+  transition:background-position .5s ease, transform .25s ease, box-shadow .25s ease;
+}
+.unlock-btn:hover{
+  background-position:right center;
+  transform:translateY(-2px);
+  box-shadow:0 14px 36px rgba(244,200,105,.5);
+}
+.unlock-btn:active{ transform:translateY(0); }
+
+.btn-text{ position:relative; z-index:1; }
+.btn-glow{
+  position:absolute; inset:0;
+  background:radial-gradient(circle, rgba(255,255,255,.5), transparent 60%);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.unlock-btn:hover .btn-glow{ opacity:.5; }
+
+.unlock-btn.shake{ animation:shakeBtn .5s ease; }
+
+/* =========================================================
+   WRONG LOGIN POPUP
+========================================================= */
+.wrong-popup{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(5,6,26,.55);
+  backdrop-filter:blur(6px);
+  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s ease;
+}
+.wrong-popup.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.wrong-popup-inner{
+  max-width:360px;
+  width:90%;
+  padding:2.5rem 2rem;
+  text-align:center;
+  transform:scale(.8) translateY(20px);
+  transition:transform .4s var(--ease-luxury);
+}
+.wrong-popup.show .wrong-popup-inner{
+  transform:scale(1) translateY(0);
+}
+.wrong-icon{
+  font-size:2.5rem;
+  margin-bottom:.5rem;
+  animation:shakeBtn .6s ease;
+}
+.wrong-popup-inner h2{
+  color:var(--rose-deep);
+  font-size:1.5rem;
+  margin-bottom:.5rem;
+}
+.wrong-popup-inner p{
+  color:#e8e3ff;
+  margin-bottom:1.75rem;
+  font-size:.95rem;
+}
+.retry-btn{
+  padding:.75rem 1.75rem;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(120deg, var(--rose), var(--rose-deep));
+  color:#fff;
+  font-weight:600;
+  box-shadow:0 8px 22px rgba(255,92,138,.4);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.retry-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(255,92,138,.55);
+}
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+.loading-wrap{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.75rem;
+  padding:1.5rem;
+  text-align:center;
+}
+
+.circular-loader{
+  position:relative;
+  width:120px; height:120px;
+  display:flex; align-items:center; justify-content:center;
+}
+.loader-ring{
+  position:absolute; inset:0;
+  transform:rotate(-90deg);
+}
+.loader-track{
+  fill:none;
+  stroke:rgba(255,255,255,.12);
+  stroke-width:6;
+}
+.loader-progress{
+  fill:none;
+  stroke:url(#loaderGradientFallback);
+  stroke:var(--gold);
+  stroke-width:6;
+  stroke-linecap:round;
+  stroke-dasharray:327; /* 2 * pi * 52 */
+  stroke-dashoffset:327;
+  transition:stroke-dashoffset .1s linear;
+  filter:drop-shadow(0 0 8px rgba(244,200,105,.7));
+}
+.loader-heart{
+  font-size:2rem;
+  animation:heartbeatPulse 1.2s ease-in-out infinite;
+}
+
+.progress-bar-wrap{
+  width:min(320px, 80vw);
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+}
+.progress-bar-track{
+  flex:1;
+  height:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.1);
+  overflow:hidden;
+  border:1px solid var(--glass-border);
+}
+.progress-bar-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--gold-deep), var(--gold), var(--rose));
+  box-shadow:0 0 12px rgba(244,200,105,.6);
+  transition:width .1s linear;
+}
+.progress-percent{
+  font-size:.85rem;
+  color:var(--gold-soft);
+  min-width:38px;
+  text-align:right;
+}
+
+.loading-label{
+  color:#d8d3f0;
+  font-size:.95rem;
+  letter-spacing:.03em;
+  opacity:.85;
+}
+
+.welcome-message{
+  font-family:var(--font-script);
+  font-size:clamp(1.8rem, 5vw, 2.6rem);
+  background:linear-gradient(100deg, var(--gold-soft), var(--rose));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:fadeUpIn 1s var(--ease-luxury) forwards;
+}
+
+/* Page fade transitions */
+.screen{
+  transition:opacity .9s var(--ease-luxury);
+}
+.screen.fade-out{ opacity:0; pointer-events:none; }
+.screen.fade-in{ opacity:1; }
